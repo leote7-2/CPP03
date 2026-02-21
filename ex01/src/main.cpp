@@ -5,39 +5,51 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/08 13:33:30 by Joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/29 17:01:12 by joaoleote        ###   ########.fr       */
+/*   Created: 2026/02/17 22:56:31 by joaoleote         #+#    #+#             */
+/*   Updated: 2026/02/21 15:31:43 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../inc/ClapTrap.hpp"
 #include "../inc/ScavTrap.hpp"
 
-int	main(void) {
-    ScavTrap trap1("Alpha");
-    ScavTrap trap2("Beta");
+int main(void)
+{
 
-    std::cout << "\n=== Teste de Ataque ===\n";
-    trap1.attack("Beta");
-    trap2.attack("Alpha");
+	std::cout << "\033[33m" << std::endl << "Tests for ScavTrap constructor" << "\033[0m" << std::endl;
+	ScavTrap default_joao;
+	ScavTrap joao("Joao");
+	
+	std::cout << "\033[33m" << std::endl << "Tests for ScavTrap functions" << "\033[0m" << std::endl;
+	joao.guardGate();
+	joao.guardGate();
+	joao.guardGate();
+	joao.attack("a car");
+	std::cout << joao.get_name() << " has " << joao.get_hit() << " hit points and " << joao.get_energy() << " energy points left" << std::endl;
+	
 
-    std::cout << "\n=== Teste de Receber Dano ===\n";
-    trap1.takeDamage(5);
-    trap2.takeDamage(10);
+	std::cout << "\033[33m" << std::endl << "Tests for ScavTrap copy constructor" << "\033[0m" << std::endl;
+	ScavTrap copyjoao(joao);
+	std::cout << copyjoao.get_name() << " has " << copyjoao.get_hit() << " hit points and " << copyjoao.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Teste de Reparação ===\n";
-    trap1.beRepaired(3);
-    trap2.beRepaired(8);
 
-    std::cout << "\n=== Teste de Cópia e Atribuição ===\n";
-    ScavTrap trap3 = trap1; // teste de copy constructor
-    ScavTrap trap4("Delta");
-    trap4 = trap2; // teste de operador de atribuição
+	std::cout << "\033[33m" << std::endl << "Tests for ScavTrap copy assignment constructor" << "\033[0m" << std::endl;
+	joao.attack("a car");
+	std::cout << joao.get_name() << " has " << joao.get_hit() << " hit points and " << joao.get_energy() << " energy points left" << std::endl;
+	ScavTrap thirdjoao("Thirdjoao");
+	std::cout << thirdjoao.get_name() << " has " << thirdjoao.get_hit() << " hit points and " << thirdjoao.get_energy() << " energy points left" << std::endl;
+	thirdjoao = joao;
+	std::cout << thirdjoao.get_name() << " has " << thirdjoao.get_hit() << " hit points and " << thirdjoao.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Teste de Métodos dos Objetos Copiados ===\n";
-    trap3.attack("Beta");
-    trap4.attack("Alpha");
+	std::cout << "\033[33m" << std::endl << "Tests for more ScavTrap functions" << "\033[0m" << std::endl;
+	joao.takeDamage(2);
+	std::cout << joao.get_name() << " has " << joao.get_hit() << " hit points and " << joao.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Fim dos Testes ===\n";
+	joao.beRepaired(2);
+	std::cout << joao.get_name() << " has " << joao.get_hit() << " hit points and " << joao.get_energy() << " energy points left" << std::endl;
+	
 
-    return 0;
+	std::cout << "\033[33m" << std::endl << "Deconstructor calling" << "\033[0m" << std::endl;
+
+	return (0);
 }

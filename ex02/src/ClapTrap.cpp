@@ -6,42 +6,45 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 13:34:10 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/02 16:24:56 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/19 17:09:44 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/ClapTrap.hpp"
 
-ClapTrap::ClapTrap() : _name("DEFAULT"), _hit_points(10), _energy_points(10), _attack(0) {
-		std::cout << "Default constructor called" << std::endl;
+ClapTrap::ClapTrap() : _name("DEFAULT"), _hit_points(10), _energy_points(10), _attack_damage(0) {
+		std::cout << "ClapTrap: Default constructor called" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name) : _name(name), _hit_points(10), _energy_points(10), _attack(0) {
-	std::cout << "Name constructor called\n";
+ClapTrap::ClapTrap(std::string name) : _name(name), _hit_points(10), _energy_points(10), _attack_damage(0) {
+	std::cout << "ClapTrap: Name constructor called\n";
 }
 
-ClapTrap::ClapTrap(const ClapTrap &other) : _name(other._name), _hit_points(other._hit_points), _energy_points(other._energy_points), _attack(other._attack) {
-	std::cout << "Copy constructor called" << std::endl;
+ClapTrap::ClapTrap(const ClapTrap &other) : _name(other._name), _hit_points(other._hit_points), _energy_points(other._energy_points), _attack_damage(other._attack_damage) {
+	std::cout << "ClapTrap: Copy constructor called" << std::endl;
 }
 
 ClapTrap &ClapTrap::operator=(const ClapTrap &other) {
-	std::cout << "ClapTrap Copy assignment constructor called" << std::endl;
-	this->_name = other._name;
-	this->_hit_points = other._hit_points;
-	this->_attack = other._attack;
-	this->_energy_points = other._energy_points;
+	std::cout << "ClapTrap: Copy assignment constructor called" << std::endl;
+	if (this != &other)
+	{
+		_name = other._name;
+		_hit_points = other._hit_points;
+		_attack_damage = other._attack_damage;
+		_energy_points = other._energy_points;
+	}
 	return (*this);
 }
 
 ClapTrap::~ClapTrap() {
-	std:: cout << "Destructor called" << std::endl;
+	std:: cout << "ClapTrap: Destructor called" << std::endl;
 }
 
 void	ClapTrap::attack(const std::string &target) {
 	if (this->_hit_points == 0)
 		std::cout << this->_name << " is already buried and can't attack" << std::endl;
 	else if (this->_energy_points > 0) {
-		std::cout << "ClapTrap " << this->_name << " attacks " << target << ", resulting " << _attack << " damage points!" << std::endl;
+		std::cout << "ClapTrap: " << this->_name << " attacks " << target << ", resulting " << _attack_damage << " damage points!" << std::endl;
 		this->_energy_points -= 1;
 	}
 	else
@@ -52,7 +55,7 @@ void	ClapTrap::takeDamage(unsigned int amount) {
 	if (amount != 0 && this->_hit_points == 0)
 		std::cout << this->_name << " is already buried and can't take damage" << std::endl;
 	else {
-		std::cout << "ClapTrap " << this->_name << " took " << amount << " points of damage!" << std::endl;
+		std::cout << "ClapTrap: " << this->_name << " took " << amount << " points of damage!" << std::endl;
 		if (amount > this->_hit_points)
 			this->_hit_points = 0;
 		else
@@ -64,7 +67,7 @@ void	ClapTrap::beRepaired(unsigned int amount) {
 	if (this->_hit_points == 0)
 		std::cout << this->_name << " is already buried and can't be repaired" << std::endl;
 	else if (this->_energy_points > 0) {
-		std::cout << "ClapTrap " << this->_name << " has " << amount << " hit points!" << std::endl;
+		std::cout << "ClapTrap: " << this->_name << " has " << amount << " hit points!" << std::endl;
 		this->_hit_points += amount;
 		this->_energy_points -= 1;
 	}
@@ -97,9 +100,9 @@ void			ClapTrap::set_name(std::string name) {
 }
 
 unsigned int	ClapTrap::get_attack_damage() {
-	return (this->_attack);
+	return (this->_attack_damage);
 }
 
 void			ClapTrap::set_attack_damage(unsigned int num) {
-	this->_attack = num;
+	this->_attack_damage = num;
 }

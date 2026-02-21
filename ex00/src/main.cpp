@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 13:33:30 by Joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/27 13:08:32 by joaoleote        ###   ########.fr       */
+/*   Updated: 2025/11/24 16:01:36 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,6 @@ int	main(void) {
 	std::cout << "CopyJoao has " << copy_Joao.get_hit() << " hit points and " << copy_Joao.get_ammount() << " energy points left" << std::endl;
 
 
-	std::cout << "\033[33m" << std::endl << "Deconstructor calling" << "\033[0m" << std::endl;
+	std::cout << "\033[33m" << std::endl << "Destructor called" << "\033[0m" << std::endl;
 	return (0);
 }

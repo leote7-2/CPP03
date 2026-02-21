@@ -6,12 +6,12 @@
 #    By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/06 12:41:45 by joaoleote         #+#    #+#              #
-#    Updated: 2025/11/02 16:29:15 by joaoleote        ###   ########.fr        #
+#    Updated: 2025/11/25 02:01:19 by joaoleote        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Program name
-NAME = ClapTrap
+NAME = FragTrap
 
 # Colors for terminal output
 RESET = \033[0m

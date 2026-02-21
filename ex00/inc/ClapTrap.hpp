@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 13:34:36 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/29 16:13:38 by joaoleote        ###   ########.fr       */
+/*   Updated: 2025/11/24 15:59:26 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ class ClapTrap {
 		std::string		_name;
 		unsigned int	_hit_points;
 		unsigned int	_energy_points;
-		unsigned int	_attack;
+		unsigned int	_attack_damage;
 	public:
 		ClapTrap();
 		ClapTrap(std::string name);

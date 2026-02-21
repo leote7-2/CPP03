@@ -6,21 +6,21 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 13:34:10 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/29 16:57:45 by joaoleote        ###   ########.fr       */
+/*   Updated: 2025/11/24 16:22:43 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/ClapTrap.hpp"
 
-ClapTrap::ClapTrap() : _name("DEFAULT"), _hit_points(10), _energy_points(10), _attack(0) {
+ClapTrap::ClapTrap() : _name("DEFAULT"), _hit_points(10), _energy_points(10), _attack_damage(0) {
 		std::cout << "Default constructor called" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name) : _name(name), _hit_points(10), _energy_points(10), _attack(0) {
+ClapTrap::ClapTrap(std::string name) : _name(name), _hit_points(10), _energy_points(10), _attack_damage(0) {
 	std::cout << "Name constructor called\n";
 }
 
-ClapTrap::ClapTrap(const ClapTrap &other) : _name(other._name), _hit_points(other._hit_points), _energy_points(other._energy_points), _attack(other._attack) {
+ClapTrap::ClapTrap(const ClapTrap &other) : _name(other._name), _hit_points(other._hit_points), _energy_points(other._energy_points), _attack_damage(other._attack_damage) {
 	std::cout << "Copy constructor called" << std::endl;
 }
 
@@ -28,7 +28,7 @@ ClapTrap &ClapTrap::operator=(const ClapTrap &other) {
 	std::cout << "ClapTrap Copy assignment constructor called" << std::endl;
 	this->_name = other._name;
 	this->_hit_points = other._hit_points;
-	this->_attack = other._attack;
+	this->_attack_damage = other._attack_damage;
 	this->_energy_points = other._energy_points;
 	return (*this);
 }
@@ -41,7 +41,7 @@ void	ClapTrap::attack(const std::string &target) {
 	if (this->_hit_points == 0)
 		std::cout << this->_name << " is already buried and can't attack" << std::endl;
 	else if (this->_energy_points > 0) {
-		std::cout << "ClapTrap " << this->_name << " attacks " << target << ", resulting " << _attack << " damage points!" << std::endl;
+		std::cout << "ClapTrap " << this->_name << " attacks " << target << ", resulting " << _attack_damage << " damage points!" << std::endl;
 		this->_energy_points -= 1;
 	}
 	else

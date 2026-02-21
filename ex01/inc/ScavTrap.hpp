@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 13:09:45 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/29 16:35:10 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/17 17:14:56 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 class ScavTrap : public ClapTrap {
 	private:
-		bool	_is_gg;
+		bool	_is_gG;
 	public:
 		ScavTrap();
 		ScavTrap(std::string name);

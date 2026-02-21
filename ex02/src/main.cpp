@@ -6,38 +6,54 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 13:33:30 by Joaoleote         #+#    #+#             */
-/*   Updated: 2025/10/29 17:01:12 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/21 15:34:37 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../inc/ClapTrap.hpp"
 #include "../inc/ScavTrap.hpp"
+#include "../inc/FragTrap.hpp"
 
-int	main(void) {
-    ScavTrap trap1("Alpha");
-    ScavTrap trap2("Beta");
+int main() {
+	std::cout << "\033[33m" << std::endl << "Showing ScavTrap constructor" << "\033[0m" << std::endl;
+	ScavTrap default_clap("default");
+	ScavTrap joao("Joao");
+	std::cout << default_clap.get_name() << " has " << default_clap.get_hit() << " hit points and " << default_clap.get_energy() << " energy points left" << std::endl;
+	std::cout << joao.get_name() << " has " << joao.get_hit() << " hit points and " << joao.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Teste de Ataque ===\n";
-    trap1.attack("Beta");
-    trap2.attack("Alpha");
+	std::cout << "\033[33m" << std::endl << "Tests for FragTrap constructor" << "\033[0m" << std::endl;
+	FragTrap default_miguel;
+	FragTrap miguel("miguel");
+	
+	std::cout << "\033[33m" << std::endl << "Tests for FragTrap functions" << "\033[0m" << std::endl;
+	miguel.highFivesGuys();
+	miguel.attack("a car");
+	std::cout << miguel.get_name() << " has " << miguel.get_hit() << " hit points and " << miguel.get_energy() << " energy points left" << std::endl;
+	
 
-    std::cout << "\n=== Teste de Receber Dano ===\n";
-    trap1.takeDamage(5);
-    trap2.takeDamage(10);
+	std::cout << "\033[33m" << std::endl << "Tests for FragTrap copy constructor" << "\033[0m" << std::endl;
+	FragTrap copymiguel(miguel);
+	std::cout << copymiguel.get_name() << " has " << copymiguel.get_hit() << " hit points and " << copymiguel.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Teste de Reparação ===\n";
-    trap1.beRepaired(3);
-    trap2.beRepaired(8);
 
-    std::cout << "\n=== Teste de Cópia e Atribuição ===\n";
-    ScavTrap trap3 = trap1; // teste de copy constructor
-    ScavTrap trap4("Delta");
-    trap4 = trap2; // teste de operador de atribuição
+	std::cout << "\033[33m" << std::endl << "Tests for FragTrap copy assignment constructor" << "\033[0m" << std::endl;
+	miguel.attack("a car");
+	std::cout << miguel.get_name() << " has " << miguel.get_hit() << " hit points and " << miguel.get_energy() << " energy points left" << std::endl;
+	FragTrap thirdmiguel("Thirdmiguel");
+	std::cout << thirdmiguel.get_name() << " has " << thirdmiguel.get_hit() << " hit points and " << thirdmiguel.get_energy() << " energy points left" << std::endl;
+	thirdmiguel = miguel;
+	std::cout << thirdmiguel.get_name() << " has " << thirdmiguel.get_hit() << " hit points and " << thirdmiguel.get_energy() << " energy points left" << std::endl;
 
-    std::cout << "\n=== Teste de Métodos dos Objetos Copiados ===\n";
-    trap3.attack("Beta");
-    trap4.attack("Alpha");
 
-    std::cout << "\n=== Fim dos Testes ===\n";
+	std::cout << "\033[33m" << std::endl << "Tests for more FragTrap functions" << "\033[0m" << std::endl;
+	miguel.takeDamage(2);
+	std::cout << miguel.get_name() << " has " << miguel.get_hit() << " hit points and " << miguel.get_energy() << " energy points left" << std::endl;
 
-    return 0;
+	miguel.beRepaired(2);
+	std::cout << miguel.get_name() << " has " << miguel.get_hit() << " hit points and " << miguel.get_energy() << " energy points left" << std::endl;
+	
+
+	std::cout << "\033[33m" << std::endl << "Deconstructor calling" << "\033[0m" << std::endl;
+
+	return (0);
 }

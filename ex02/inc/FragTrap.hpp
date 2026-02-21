@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 16:31:23 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/02 16:44:29 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/18 03:24:42 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ class FragTrap : public ClapTrap {
 		FragTrap &operator=(const FragTrap &other);
 		~FragTrap();
 		void	attack(const std::string &target);
-		void	High5(void);
+		void	highFivesGuys(void);
 };
 
 #endif

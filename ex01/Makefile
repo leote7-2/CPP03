@@ -6,12 +6,12 @@
 #    By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/06 12:41:45 by joaoleote         #+#    #+#              #
-#    Updated: 2025/10/27 13:18:01 by joaoleote        ###   ########.fr        #
+#    Updated: 2025/11/24 18:45:36 by joaoleote        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Program name
-NAME = ClapTrap
+NAME = ScavTrap
 
 # Colors for terminal output
 RESET = \033[0m
